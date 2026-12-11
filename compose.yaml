@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Comma-separated, in order of preference. Public BSC endpoints by default.
+      RPC_URLS: ${RPC_URLS:-https://bsc-dataseed.bnbchain.org,https://bsc-rpc.publicnode.com}
+      CHAIN_ID: ${CHAIN_ID:-56}
+      MIN_CONFIRMATIONS: ${MIN_CONFIRMATIONS:-12}

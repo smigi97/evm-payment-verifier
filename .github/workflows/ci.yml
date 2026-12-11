@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, pdo_sqlite
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: vendor/bin/phpunit
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t evm-payment-verifier .
+      - name: Smoke test /health
+        run: |
+          docker run -d --name api -p 8080:8080 -e RPC_URLS=http://127.0.0.1:1 evm-payment-verifier
+          for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8080/health && exit 0; sleep 1; done
+          docker logs api; exit 1
