@@ -96,6 +96,22 @@ final class Uint256
         return self::normalize($result);
     }
 
+    public static function add(string $a, string $b): string
+    {
+        $width = max(strlen($a), strlen($b));
+        $a = str_pad($a, $width, '0', STR_PAD_LEFT);
+        $b = str_pad($b, $width, '0', STR_PAD_LEFT);
+        $result = '';
+        $carry = 0;
+        for ($i = $width - 1; $i >= 0; $i--) {
+            $sum = (int) $a[$i] + (int) $b[$i] + $carry;
+            $result = ($sum % 10) . $result;
+            $carry = intdiv($sum, 10);
+        }
+
+        return self::normalize(($carry > 0 ? '1' : '') . $result);
+    }
+
     private static function normalize(string $value): string
     {
         $trimmed = ltrim($value, '0');

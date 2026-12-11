@@ -55,6 +55,12 @@ final class Uint256Test extends TestCase
         self::assertSame('0', Uint256::mulSmall('123', 0));
     }
 
+    public function testAdd(): void
+    {
+        self::assertSame('1000000000000000000000', Uint256::add('999999999999999999999', '1'));
+        self::assertSame('5', Uint256::add('0', '5'));
+    }
+
     public function testAssertDecimalRejectsNegativeAndFloats(): void
     {
         $this->expectException(InvalidArgumentException::class);
