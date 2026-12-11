@@ -1,0 +1,25 @@
+{
+    "name": "robesend/evm-payment-verifier",
+    "description": "Small HTTP service that verifies ERC-20 / BEP-20 token payments on EVM chains via JSON-RPC (portfolio project).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11"
+    },
+    "autoload": {
+        "psr-4": { "PaymentVerifier\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "PaymentVerifier\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": { "sort-packages": true }
+}
