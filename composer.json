@@ -1,5 +1,5 @@
 {
-    "name": "robesend/evm-payment-verifier",
+    "name": "smigi97/evm-payment-verifier",
     "description": "Small HTTP service that verifies ERC-20 / BEP-20 token payments on EVM chains via JSON-RPC (portfolio project).",
     "type": "project",
     "license": "MIT",

@@ -1,6 +1,6 @@
 # evm-payment-verifier
 
-[![CI](https://github.com/robesend/evm-payment-verifier/actions/workflows/ci.yml/badge.svg)](https://github.com/robesend/evm-payment-verifier/actions/workflows/ci.yml)
+[![CI](https://github.com/smigi97/evm-payment-verifier/actions/workflows/ci.yml/badge.svg)](https://github.com/smigi97/evm-payment-verifier/actions/workflows/ci.yml)
 
 > **Personal portfolio project.** A small, self-contained take on a problem I work on
 > professionally: checking that a crypto payment a user claims to have made really
